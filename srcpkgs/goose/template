@@ -1,0 +1,24 @@
+# Template file for 'goose'
+pkgname=goose
+version=1.61.1
+revision=1
+archs="x86_64* aarch64*"
+short_desc="Open source, extensible AI agent"
+maintainer="flaveraid <flaveraid@spooby.net>"
+license="Apache-2.0"
+homepage="https://goose-docs.ai/"
+changelog="https://github.com/aaif-goose/goose/releases"
+
+_triple="${XBPS_TARGET_MACHINE%-musl}-unknown-linux-${XBPS_TARGET_LIBC/glibc/gnu}"
+distfiles="https://github.com/aaif-goose/goose/releases/download/v${version}/goose-${_triple}.tar.bz2"
+
+case "$XBPS_TARGET_MACHINE" in
+	x86_64)       checksum=34cd9a484a15564d3f462843359d24e4964ae328be3625024003d29f318e586c ;;
+	x86_64-musl)  checksum=ff0afec001b02a699ef4b9c23734f630c9b3039fc04c06e4e5c31ff5391eee73 ;;
+	aarch64)      checksum=57a5480c7d71c49fb1e1153bb24f08511c2b58cb467babd7659b7020967a4067 ;;
+	aarch64-musl) checksum=5922d671dc5b2c6c78226656c5aa81b80bf24f7b98e284eca8e787638c366a8c ;;
+esac
+
+do_install() {
+	vbin goose
+}
