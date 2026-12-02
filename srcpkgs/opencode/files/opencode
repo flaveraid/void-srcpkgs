@@ -1,0 +1,4 @@
+#!/bin/sh
+# Updates are handled by xbps; skip the startup update check.
+export OPENCODE_DISABLE_AUTOUPDATE=1
+exec /usr/libexec/opencode/opencode "$@"

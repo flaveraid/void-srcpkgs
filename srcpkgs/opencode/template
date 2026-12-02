@@ -1,0 +1,41 @@
+# Template file for 'opencode'
+pkgname=opencode
+version=2.4.3
+revision=1
+archs="x86_64* aarch64*"
+short_desc="Open source AI coding agent for the terminal"
+maintainer="flaveraid <flaveraid@spooby.net>"
+license="MIT"
+homepage="https://opencode.ai"
+changelog="https://github.com/anomalyco/opencode/releases"
+# Bun-compiled binary; stripping destroys the embedded JS payload.
+nostrip=yes
+
+case "$XBPS_TARGET_MACHINE" in
+	x86_64)       _target=linux-x64
+	              _sum=e1fbde9c041bab547842149d09273f387aa4062fda51f9c16af7dc339abb01be ;;
+	x86_64-musl)  _target=linux-x64-musl
+	              _sum=cb80a6706b5c559e13c4970b732f12adf78c1fdb041da00d53e25eb63a250cbc ;;
+	aarch64)      _target=linux-arm64
+	              _sum=b6310e052c3403902f637f4a56890afe4e7d570fe131f153b198006d711741a3 ;;
+	aarch64-musl) _target=linux-arm64-musl
+	              _sum=351d763a3fffbc65baba153c2c61d59892609a8469eb671fbe079b38d04d1e57 ;;
+esac
+
+distfiles="https://registry.npmjs.org/@opencode/cli-${_target}/-/cli-${_target}-${version}.tgz
+ https://raw.githubusercontent.com/anomalyco/opencode/v${version}/LICENSE>LICENSE-${version}"
+checksum="${_sum} 625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b"
+skip_extraction="LICENSE-${version}"
+
+if [ "$XBPS_TARGET_LIBC" = musl ]; then
+	# Alpine-linked (NEEDED libc.musl-<arch>.so.1): musl's loader maps that
+	# to itself at runtime, but it isn't in common/shlibs.
+	depends="libstdc++"
+	noverifyrdeps=yes
+fi
+
+do_install() {
+	vinstall bin/opencode 755 usr/libexec/opencode
+	vbin ${FILESDIR}/opencode
+	vlicense ${XBPS_SRCDISTDIR}/${pkgname}-${version}/LICENSE-${version} LICENSE
+}
