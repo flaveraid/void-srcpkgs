@@ -1,0 +1,26 @@
+# Template file for 'llama-swap-bin'
+pkgname=llama-swap-bin
+version=278
+revision=2
+archs="x86_64"
+create_wrksrc=yes
+depends="llama.cpp"
+short_desc="On-demand model swapping proxy for llama-server"
+maintainer="flaveraid <flaveraid@spooby.net>"
+license="MIT"
+homepage="https://github.com/mostlygeek/llama-swap"
+changelog="https://github.com/mostlygeek/llama-swap/releases"
+distfiles="https://github.com/mostlygeek/llama-swap/releases/download/v${version}/llama-swap_${version}_linux_amd64.tar.gz"
+checksum=c1b425f9d3a90269d9f157e27bf7fd2a70f1b1657c2f2f1248bdef393b6e1a65
+nostrip=yes
+conf_files="/etc/llama-swap/config.yaml"
+system_accounts="_llamaswap"
+_llamaswap_homedir="/var/lib/llama-swap"
+make_dirs="/var/lib/llama-swap/models 0755 _llamaswap _llamaswap"
+
+do_install() {
+	vbin llama-swap
+	vlicense LICENSE.md
+	vinstall ${FILESDIR}/config.yaml 644 etc/llama-swap
+	vsv llama-swap
+}

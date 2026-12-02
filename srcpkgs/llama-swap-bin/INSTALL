@@ -1,0 +1,11 @@
+# First install: listen on the LAN and generate an API key (root-only file).
+case "${ACTION}" in
+post)
+	if [ ! -e etc/sv/llama-swap/conf ]; then
+		key="sk-$(head -c 32 /dev/urandom | base64 | tr -d '/+=\n')"
+		printf 'LISTEN=0.0.0.0:8080\nexport LLAMA_SWAP_KEY=%s\n' "$key" \
+			> etc/sv/llama-swap/conf
+		chmod 600 etc/sv/llama-swap/conf
+	fi
+	;;
+esac

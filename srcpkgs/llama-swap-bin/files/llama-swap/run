@@ -1,0 +1,8 @@
+#!/bin/sh
+# Settings (generated on install, kept across updates): /etc/sv/llama-swap/conf
+[ -r conf ] && . ./conf
+# GPU access: join whatever group owns the render node (video or render).
+gpu=$(stat -c %G /dev/dri/renderD128) || exit 1
+exec 2>&1
+exec chpst -u "_llamaswap:_llamaswap:${gpu}" \
+	llama-swap -config /etc/llama-swap/config.yaml -listen "${LISTEN:-127.0.0.1:8080}"

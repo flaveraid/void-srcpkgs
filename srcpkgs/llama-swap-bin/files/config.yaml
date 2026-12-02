@@ -1,0 +1,26 @@
+# llama-swap: one model in VRAM at a time, loaded on first request,
+# unloaded after `ttl` seconds idle (frees the GPU for gaming).
+# llama-server's --fit (on by default) places layers/experts to fit 16 GB.
+
+# Key lives in /etc/sv/llama-swap/conf (generated on install). Show it: llm key
+apiKeys:
+  - "${env.LLAMA_SWAP_KEY}"
+
+macros:
+  models: /var/lib/llama-swap/models
+  server: llama-server --host 127.0.0.1 --port ${PORT} -fa on
+
+models:
+  qwen-coder:
+    name: "Qwen 3.6 35B-A3B (coding / sysadmin)"
+    cmd: |
+      ${server} -c 65536
+      -m ${models}/Qwen3.6-35B-A3B-UD-IQ3_XXS.gguf
+    ttl: 900
+
+  gemma-chat:
+    name: "Gemma 4 26B A4B (chat)"
+    cmd: |
+      ${server} -c 32768
+      -m ${models}/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+    ttl: 900
