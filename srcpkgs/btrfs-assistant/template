@@ -1,6 +1,6 @@
 # Template file for 'btrfs-assistant'
 pkgname=btrfs-assistant
-version=3.0.0
+version=3.1.0
 revision=1
 build_style=cmake
 hostmakedepends="pkg-config qt6-base qt6-tools"
@@ -12,7 +12,7 @@ license="GPL-3.0-or-later"
 homepage="https://gitlab.com/btrfs-assistant/btrfs-assistant"
 changelog="https://gitlab.com/btrfs-assistant/btrfs-assistant/-/raw/main/changelog"
 distfiles="https://gitlab.com/btrfs-assistant/btrfs-assistant/-/archive/${version}/btrfs-assistant-${version}.tar.gz"
-checksum=cb33a9a616fc0f4196b3311ce8ae1ed3f4b24994546713e0dfb958407c8a86ff
+checksum=8723febbebe3910b439ab70ac534ea0bec76f889880f3bd3a03b676354e2ecc9
 conf_files="/etc/btrfs-assistant.conf"
 
 pre_configure() {
