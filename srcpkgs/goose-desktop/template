@@ -1,0 +1,59 @@
+# Template file for 'goose-desktop'
+pkgname=goose-desktop
+version=1.61.1
+revision=2
+archs="x86_64 aarch64"
+create_wrksrc=yes
+depends="goose>=${version}_1 gtk+3 nss libnotify xdg-utils at-spi2-core libdrm
+ libgbm libsecret alsa-lib hicolor-icon-theme"
+short_desc="Desktop app for the Goose open source AI agent (upstream prebuilt)"
+maintainer="flaveraid <flaveraid@spooby.net>"
+license="Apache-2.0"
+homepage="https://goose-docs.ai/"
+changelog="https://github.com/aaif-goose/goose/releases"
+# Electron app; stripping breaks it.
+nostrip=yes
+nopie=yes
+
+_url="https://github.com/aaif-goose/goose/releases/download/v${version}"
+case "$XBPS_TARGET_MACHINE" in
+	x86_64)
+		distfiles="${_url}/goose_${version}_amd64.deb"
+		checksum=8a6ae38ea1724efe93ff3aece47272e513367788e07313030c2b1a9fe769d681
+		;;
+	aarch64)
+		distfiles="${_url}/goose_${version}_arm64.deb"
+		checksum=5f838fc62b8a13364999c6569a2b68c95fefa844f55970731f74ce3244a32b1e
+		;;
+	*)
+		broken="no upstream desktop build for ${XBPS_TARGET_MACHINE}"
+		;;
+esac
+
+do_install() {
+	vmkdir usr/lib
+	vcopy usr/lib/goose usr/lib
+
+	# Upstream bundles a copy of the goose CLI (~214MB) that is identical to
+	# the release binary shipped by the goose package. Reuse that instead.
+	# The app looks for it at <resources>/bin/goose and follows symlinks.
+	rm -f "${DESTDIR}/usr/lib/goose/resources/bin/goose"
+	ln -s /usr/bin/goose "${DESTDIR}/usr/lib/goose/resources/bin/goose"
+
+	# Upstream ships /usr/bin/goose; that name belongs to the goose CLI
+	# package, so expose the desktop launcher as goose-desktop instead.
+	vmkdir usr/bin
+	ln -s /usr/lib/goose/Goose "${DESTDIR}/usr/bin/goose-desktop"
+
+	# Chromium's setuid sandbox helper; xbps-src would otherwise leave it
+	# without the setuid bit. Unprivileged user namespaces cover the rest.
+	chmod 4755 "${DESTDIR}/usr/lib/goose/chrome-sandbox"
+
+	vinstall usr/share/pixmaps/goose.png 644 usr/share/pixmaps goose-desktop.png
+	vinstall usr/share/applications/goose.desktop 644 usr/share/applications \
+		goose-desktop.desktop
+	vsed -i "${DESTDIR}/usr/share/applications/goose-desktop.desktop" \
+		-e 's|^Exec=.*|Exec=/usr/bin/goose-desktop %U|' \
+		-e 's|^Icon=.*|Icon=goose-desktop|' \
+		-e 's|^Categories=.*|Categories=Development;|'
+}
