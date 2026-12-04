@@ -1,6 +1,6 @@
 # Template file for 'llama.cpp'
 pkgname=llama.cpp
-version=12911
+version=12973
 revision=2
 build_style=cmake
 configure_args="-DGGML_VULKAN=ON -DGGML_NATIVE=OFF
@@ -16,7 +16,7 @@ license="MIT"
 homepage="https://github.com/ggml-org/llama.cpp"
 changelog="https://github.com/ggml-org/llama.cpp/releases"
 distfiles="https://github.com/ggml-org/llama.cpp/archive/refs/tags/b${version}.tar.gz"
-checksum=6aea76d2a404ef27b62c9234fab854b5652246b532354187f3da21b42705461c
+checksum=aa3a3654bae960f9f2fdddb8031ad5f10f688432685bf6046d2f0407ad581442
 
 post_install() {
 	vlicense LICENSE
